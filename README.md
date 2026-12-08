@@ -12,7 +12,7 @@ ANAVI Infrared pHAT Raspberry Pi HAT includes:
 * IR photo sensor
 * Slots for up to 3 plug and play I2C sensors
 
-User's manual for ANAVI Infrared pHAT is available at: http://anavi.technology/files/anavi-infrared-phat.pdf
+[User's manual for ANAVI Infrared pHAT](https://github.com/AnaviTechnology/anavi-docs/blob/main/anavi-infrared-phat/anavi-infrared-phat.md)
 
 ### Sensors
 
