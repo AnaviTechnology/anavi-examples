@@ -104,6 +104,52 @@ BH1750 Sensor Module
 Light: 418 Lux
 ```
 
+## ANAVI Miracle uHAT
+
+ANAVI Miracle uHAT is an open-hardware Raspberry Pi add-on board for controlling individually addressable RGB LED strips. It works with all popular models, including NeoPixel, WS2811, WS2812, WS2812B, and TM1809. Through its I²C interface, ANAVI Miracle uHAT also supports mini OLED displays and various sensors for light, temperature, humidity, gesture recognition, and motion detection. It is compatible with all Raspberry Pi single-board computers (SBCs) with 40-pin headers.
+
+[User's manual for ANAVI Miracle uHAT](https://github.com/AnaviTechnology/anavi-docs/blob/main/anavi-miracle-uhat/anavi-miracle-uhat.md)
+
+Follow the steps below to create a rainbow effect using 10 NeoPixel LEDs on Raspberry Pi OS with ANAVI Miracle uHAT:
+
+* Connect a NeoPixel strip (for example, WS2812B) to the NeoPixel slot of ANAVI Miracle uHAT:
+
+* Create a Python virtual environment:
+
+```
+python3 -m venv ~/anavi-miracle-uhat-venv/
+source ~/anavi-miracle-uhat-venv/bin/activate
+```
+
+* Ensure you are using the latest pip version:
+
+```
+pip install --upgrade pip
+```
+
+* Install Python packages (`Adafruit-Blinka-Raspberry-Pi5-Neopixel` is only required on Raspberry Pi 5):
+
+```
+pip install adafruit-blinka adafruit-circuitpython-neopixel Adafruit-Blinka-Raspberry-Pi5-Neopixel gpiod
+```
+
+* Download `anavi-examples` and enter the NeoPixel example directory:
+
+```
+git clone https://github.com/AnaviTechnology/anavi-examples.git
+cd anavi-examples/anavi-miracle-uhat/neopixels/
+```
+
+* Run the NeoPixel example to show the rainbow animation on 10 NeoPixel LEDs:
+
+```
+python3 rainbow.py
+```
+
+The script drives 10 pixels on `board.D18` (GPIO18, wired to the NeoPixel slot of ANAVI Miracle uHAT) with a rainbow cycle. Press Ctrl+C to stop; the signal handler turns all pixels off. To use a strip with a different number of LEDs, adjust `num_pixels` in `rainbow.py`.
+
+Note: tested with a WS2812B strip
+
 ## ANAVI Flex
 
 ANAVI Flex is an open source hardware Raspberry Pi HAT (add-on board) for rapid prototyping of Internet of Things (IoT) powered by free and open source software. It features:
