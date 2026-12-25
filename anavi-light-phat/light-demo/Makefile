@@ -1,17 +1,11 @@
 CC=gcc
-CFLAGS=-I. -Wall
-LDFLAGS=-pthread
-DEPS =
-OBJ = demo.o command.o
-EXTRA_LIBS=-lpigpio -lrt
+CFLAGS=-Wall -Wextra
+LDLIBS=-lgpiod
 
-%.o: %.c $(DEPS)
-	$(CC) -c -o $@ $< $(CFLAGS) $(LDFLAGS)
-
-demo: $(OBJ)
-	$(CC) -o $@ $^ $(CFLAGS) $(LDFLAGS) $(EXTRA_LIBS)
+demo: demo.c
+	$(CC) -o $@ $< $(CFLAGS) $(LDLIBS)
 
 .PHONY: clean
 
 clean:
-	rm -f demo $(OBJ)
+	rm -f demo
