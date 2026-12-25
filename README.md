@@ -150,6 +150,43 @@ The script drives 10 pixels on `board.D18` (GPIO18, wired to the NeoPixel slot o
 
 Note: tested with a WS2812B strip
 
+## ANAVI Light pHAT
+
+ANAVI Light pHAT is an open source hardware Raspberry Pi add-on board for controlling 12V RGB LED strips. The red, green and blue channels are connected to GPIO 9, GPIO 11 and GPIO 10.
+
+Follow the steps below to run the Python example, which sets random colors on the LED strip, on Raspberry Pi OS:
+
+* Connect a 12V RGB LED strip and its power supply to ANAVI Light pHAT.
+
+* Install the required packages:
+
+```
+sudo apt update
+sudo apt install -y git python3-venv python3-gpiozero python3-lgpio
+```
+
+* Create a Python virtual environment. The option `--system-site-packages` makes gpiozero and lgpio, installed in the previous step, available in it:
+
+```
+python3 -m venv --system-site-packages ~/anavi-light-phat-venv/
+source ~/anavi-light-phat-venv/bin/activate
+```
+
+* Download `anavi-examples` and enter the example directory:
+
+```
+git clone https://github.com/AnaviTechnology/anavi-examples.git
+cd anavi-examples/anavi-light-phat/light-demo-python/
+```
+
+* Run the example:
+
+```
+python3 demo.py
+```
+
+Press Ctrl+C to turn off the lights and exit.
+
 ## ANAVI Flex
 
 ANAVI Flex is an open source hardware Raspberry Pi HAT (add-on board) for rapid prototyping of Internet of Things (IoT) powered by free and open source software. It features:
